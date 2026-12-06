@@ -1,0 +1,6 @@
+Step,Records_Before,Records_Removed,Records_After,Reason
+0. Raw dataset loaded,25894,0,25894,Initial load of india_products.csv
+1. Remove invalid/blank product names,25894,3280,22614,"Missing, blank, or placeholder product_name"
+2. Remove records with zero nutrition values,22614,11686,10928,All 10 energy and nutrient fields are missing (NaN)
+"3. Deduplicate by normalized (product_name, brands)",10928,705,10223,"Duplicate (product_name, brands) entries; kept record with highest data completeness"
+4. Quality filter (>= 5 of 10 nutrition fields),10223,130,10093,Removed sparse records with fewer than 5 populated energy/nutrient values

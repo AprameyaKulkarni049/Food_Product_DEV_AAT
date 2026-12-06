@@ -1,0 +1,18 @@
+Column,Rule_Applied,Values_Affected
+nutrition_per_basis,Standardized missing legacy nutrition_per to 100ml (beverages) or 100g (other foods),2687
+fat,Out of physical bounds (<0 or >100g per 100g/ml) -> set to NaN,6
+saturated_fat,Out of physical bounds (<0 or >100g per 100g/ml) -> set to NaN,4
+carbohydrates,Out of physical bounds (<0 or >100g per 100g/ml) -> set to NaN,15
+sugars,Out of physical bounds (<0 or >100g per 100g/ml) -> set to NaN,6
+fiber,Out of physical bounds (<0 or >100g per 100g/ml) -> set to NaN,2
+proteins,Out of physical bounds (<0 or >100g per 100g/ml) -> set to NaN,3
+salt,Out of physical bounds (<0 or >100g per 100g/ml) -> set to NaN,131
+sodium,Out of physical bounds (<0 or >40g per 100g/ml) -> set to NaN,135
+energy_kcal,Out of physical bounds (<0 or >900 kcal per 100g/ml) -> set to NaN,15
+energy_kj,Out of physical bounds (<0 or >3770 kJ per 100g/ml) -> set to NaN,17
+saturated_fat,Logical conflict (saturated_fat > total fat + 0.5g) -> set to NaN,25
+sugars,Logical conflict (sugars > carbohydrates + 0.5g) -> set to NaN,47
+energy_kcal,Derived missing kcal from valid energy_kj / 4.184,21
+energy_kj,Derived missing kJ from valid energy_kcal * 4.184,9
+salt,Derived missing salt from valid sodium * 2.5,4
+sodium,Derived missing sodium from valid salt / 2.5,8
